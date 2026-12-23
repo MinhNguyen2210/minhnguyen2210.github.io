@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quang Minh Nguyen – Portfolio</title>
+<meta name="claude:search" content="A simple personal portfolio for an Information Systems student. One column of plain writing about who he is, what he works on now, detailed project stories with what he learned, tools and contact. Looks like a hand-made personal homepage or blog.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Inter:wght@500&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14181b);--ink:light-dark(#1b1b1b,#e9ecee);--mute:light-dark(#5b6168,#9aa3aa);--link:light-dark(#2e6f8e,#86bdd6);--rule:light-dark(#e2e4e6,#2b3237)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Source Serif 4",Georgia,serif;overflow-x:clip}
+main{max-width:680px;margin:0 auto;padding:56px 20px 80px}
+a{color:var(--link)}
+h1{font-size:40px;line-height:1.1;margin:0 0 20px;font-weight:600}
+h2{font:500 14px/1.4 Inter,sans-serif;color:var(--mute);margin:56px 0 16px;padding-top:24px;border-top:1px solid var(--rule)}
+h3{font-size:20px;margin:0;font-weight:600}
+p{margin:0 0 14px}ul{margin:0 0 14px;padding-left:20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Hi, I'm Minh.</h1>
+<p>I study Information Systems at Cal State Dominguez Hills and graduate in August 2027. Most days you'll find me in the campus IT office, testing systems before students ever see them.</p>
+<p>The part of a project I like most is the beginning, when nobody is quite sure what the system should do yet. I like asking questions until it's clear, writing it down, and then checking that what got built actually works for the people using it.</p>
+<p>I'm looking for a summer 2027 internship, and after that a full-time business analyst job.</p>
+
+<h2>What I'm doing now</h2>
+<p><b>CSUDH IT, Enterprise Applications.</b> Our team is rebuilding the MyCSUDH student portal on Modo, starting with the student version and then faculty, staff and alumni. Some of what I've done:</p>
+<ul>
+<li>Built a proof of concept with four Canvas widgets and a comparison document against live Canvas (more below).</li>
+<li>Built a maintenance banner that only shows during the portal's Tuesday and Thursday evening maintenance windows. Modo couldn't schedule it on its own, so I wrote the time check in the portal's Node.js app and sent it to my supervisor for review.</li>
+<li>Wrote a caching script for the portal's system-status card and helped test it end to end.</li>
+<li>Tested a WordPress plugin update (WPBakery 8.7.2 to 9.0.1) and a PHP 8.4 upgrade on a development site, working from a checklist and adding my own test items.</li>
+<li>Tested the portal during a PeopleSoft PeopleTools upgrade.</li>
+<li>Collected the process guides and ran the acceptance tests for Entebot, our team's ChatGPT Edu support bot (more below).</li>
+<li>Matched about 210,000 rows across six sheets against a 714-record OnBase reference using COUNTIFS, including a flipped-name check for records entered backwards. Fixed a blank-middle-name issue that raised matches on one sheet from 16 to 47.</li>
+</ul>
+<p><b>Before that,</b> I interned with the CSUDH Workforce Integration Network on business, finance and strategy (more below), and spent two years as a tax preparer at JC Income Tax, preparing returns for small businesses and corporations and managing 100+ client appointments.</p>
+<p><b>Office of the Vice President, CSUDH.</b> I work the front desk. Greeting everyone who walks in has taught me a lot about explaining things clearly.</p>
+
+<style>
+.p{margin:0 0 34px}
+.p .ctx{font:500 14px/1.4 Inter,sans-serif;color:var(--mute);margin:4px 0 8px}
+.p .learn{font-style:italic;color:var(--mute)}
+</style>
+<h2>Things I've worked on</h2>
+<div id="projects"></div>
+
+<h2>Tools I use</h2>
+<p><b>Data:</b> SQL (Oracle, including object-relational features and triggers), Python (pandas, SciPy, statsmodels, scikit-learn, Plotly), Google Colab, Excel (COUNTIFS, conditional formatting), Google Sheets.</p>
+<p><b>Systems:</b> PeopleSoft, SAP S/4HANA (SD, MM, FI, HCM, PS), Modo ScreenBuilder, Canvas LMS, WordPress on WP Engine, ServiceNow, Node.js.</p>
+<p><b>Requirements and design:</b> UML activity diagrams, ER diagrams (Crow's Foot), user stories with acceptance criteria, MoSCoW, Figma.</p>
+<p><b>Security:</b> pfSense, Snort, Splunk, Nmap.</p>
+<p><b>AI:</b> I use Claude to help write and debug code and draft reports. I choose the questions, check every result against the source, and can explain each step myself.</p>
+<p>I speak English and Vietnamese.</p>
+
+<h2>Say hello</h2>
+<p>The easiest way to reach me is by email: <a href="mailto:quangminh.jack2212@gmail.com">quangminh.jack2212@gmail.com</a>.</p>
+<p>LinkedIn: <span id="li">add LinkedIn link</span></p>
+<p style="color:var(--mute);font-size:15px;margin-top:40px">Quang Minh Nguyen · Santa Ana, California</p>
+
+</main>
+<script>
+{
+const projects=[
+{t:"Canvas widgets for the student portal",c:"CSUDH IT, fall 2026",p:"Students check Canvas all day, so the new portal needed Canvas built in. I set up four widgets in Modo ScreenBuilder: My Due Dates, Courses, Announcements and Inbox. Then I compared each one with the real Canvas and wrote it up in a table. Courses matched exactly. But the Due Dates \"View all\" link pointed to a page that doesn't exist, Announcements and Inbox only showed unread items, and Inbox only showed the 3 most recent conversations. I recommended removing the broken link and noting the unread-only behavior before students saw it.",l:"Testing side by side catches things a quick look never will."},
+{t:"Teaching an AI bot our support history, then checking its homework",c:"CSUDH IT, October 2026",p:"Entebot is a ChatGPT Edu bot that helps our Enterprise Systems team answer support questions from past work. It learns from 5,283 ServiceNow incident tickets, 211 knowledge articles and 90 business process guides. My part of the setup was collecting the process guides. Then I ran the test set of 20 real questions from the project owner, one fresh chat per question, and checked every ticket number, article and guide section it cited against the source. The first round passed 18 of 20. After the process guides were added and the test set was updated, the second round passed 20 of 20 with zero made-up citations, which was the bar to move forward. I wrote it all up in a results report for the project owner to review and approve, including a few small issues and one open ticket the test happened to surface.",l:"With AI, the real work is proving the answers are true."},
+{t:"Breaking a financial aid chatbot (on purpose)",c:"CSUDH IT, November 2026",p:"Toro is an AI chatbot that answers students' financial aid questions using live data from PeopleSoft, connected through Boomi. I tested all 10 menu topics in two rounds, plus 5 questions typed the way students really ask, including one in Spanish, and checked the phone layout and response times. I compared every answer against the source records. In the first round 4 of 10 topics fully passed. I logged 21 findings: totals that didn't add up to their own rows, the same loans showing as paid in one topic and $0 in another, outdated terms like EFC instead of SAI, future payments shown as already paid, and answers taking 10 seconds on average against a 4 to 6 second target. The math errors were the release blocker. I traced them to the AI adding up the numbers itself, and recommended calculating the totals before the data reaches the bot, and giving the bot clear rules for formatting and wording. After the fixes, the retest showed 9 findings fixed and 3 partly fixed, including term names, table layout, the mobile view and Spanish support.",l:"When an AI gets numbers wrong, don't ask it to try harder. Take the math away from it."},
+{t:"A daycare app, on paper first",c:"Systems Analysis & Design class, spring 2026",p:"Our term project was the full requirements for SunshineDay, a daycare app for parents, teachers and administrators. I drew 6 UML activity diagrams (check-in and check-out, daily logs, health and safety, announcements and tuition reminders, accounts and reports, and messaging), an ER diagram with 23 entities and 43 relationships, and a 21-screen Figma mock-up. Every epic matched one business process, every user story matched one step in a diagram, and every acceptance criterion came from a decision point. The backlog was ranked with MoSCoW. My professor's feedback: \"Your work is already highly developed. Overall, impressive work!\"",l:"Every user story should trace back to a real step in someone's day."},
+{t:"Building a $65.3M grant dashboard, and the guide to use it",c:"Internship, CSUDH Workforce Integration Network, Oct 2025 \u2013 Jan 2026",p:"I built a dashboard for the Workforce Integration Network that tracks grant opportunities for fiscal year 2025\u20132026: 24 programs worth $65.3 million, from federal, California state, foundation and corporate funders. It shows KPI tiles, funding by funder type and by organization, opportunities by focus area, filters, and a full opportunity table. Then I wrote the documents that make it usable. A business process guideline defines each KPI, explains how to read every chart and filter, and sets rules such as reviewing diversification when one funder type passes 50% for four weeks in a row. It also maps the grant lifecycle from finding an opportunity to closeout. A documentation set adds a user guide, eligibility checklists, data definitions and formulas, a daily-to-annual maintenance schedule, troubleshooting and a glossary. I also designed a 10-section client intake form that screens organizations for eligibility, capacity and support needs.",l:"A dashboard nobody understands is just a picture. The documentation is what makes people use it."},
+{t:"Why is the wait so long?",c:"Data Analytics class, fall 2026",p:"For my term project I played analyst for a restaurant manager at The Cheesecake Factory who wanted to cut wait times. I built a simulated dataset of 120 orders over three months with 12 variables, set it up in Google Sheets with a data dictionary and pivot tables, and analyzed it in Python (pandas, SciPy, statsmodels) in Google Colab. I asked four questions. Where do long waits come from? Pasta and entr\u00e9es averaged 24.6 minutes and made up 63% of all wait time, and takeout waited 8.6 minutes longer than dine-in (Welch t-test, p < 0.001). What do they cost? Guests returned within 30 days 73.1% of the time after a short wait but only 41.5% after a long one (chi-square, p = 0.0009), and a regression showed each extra minute of waiting dropped satisfaction by about 0.21 points on a 10-point scale (R\u00b2 = 0.67). I recommended fixing the takeout workflow first with a separate prep and pickup line, adding help at the pasta station at dinner, and tracking the share of orders over 20 minutes as a weekly KPI. I put it all in an interactive HTML dashboard built with Plotly.",l:"A finding only matters if a manager knows what to change on Monday."},
+{t:"Watching a network get attacked",c:"Firewall & Network Security class, fall 2026",p:"In a lab I configured pfSense firewall logging, set up Snort intrusion detection on two networks, and sent the logs into Kiwi Syslog and Splunk. Then I ran Infection Monkey to simulate an attacker. It found 8 open services on 4 machines and broke into one through an old FTP backdoor. I searched Splunk to see what Snort caught, and wrote a memo to a manager on whether Splunk is worth it.",l:"Managers want the answer first and the details after."},
+{t:"Leading a team of five",c:"Project Management class, fall 2026",p:"I was project manager for a five-person team planning a mentorship and peer-support matching program for first-generation college students. We used Agile, and I ran our weekly Thursday meetings and kept scope, risks and everyone's tasks on track.",l:"A shared deadline calendar saves more arguments than any meeting."},
+{t:"Running a bike company in SAP",c:"SAP S/4HANA course",p:"Using the Global Bike case company, I worked through sales, purchasing, finance, HR and project systems in SAP S/4HANA, including the project for an ultralight bike prototype. A lot of the work was finding a way through when the exercise steps didn't match the real system.",l:"ERP is really just business processes with a lot of screens."},
+{t:"A car dealership database",c:"Database class",p:"Over several phases I designed the database for Friendly Cars Dealership in Oracle: an object-relational schema, UML diagrams, triggers and a plan for distributing the data.",l:"A good schema makes every later query easier."},
+{t:"A small app for two people",c:"Side project",p:"For fun, I built a little shared mood tracker with Firebase and GitHub Pages so two people far apart could check in on each other's day.",l:"Building something real for someone you know is the best way to learn."}
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('projects').innerHTML=projects.map(x=>`<div class="p"><h3>${e(x.t)}</h3><div class="ctx">${e(x.c)}</div><p>${e(x.p)}</p><p class="learn">What I learned: ${e(x.l)}</p></div>`).join('');
+}
+</script>
+</body>
+</html>
